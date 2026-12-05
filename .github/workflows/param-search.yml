@@ -106,42 +106,6 @@ jobs:
             rc = r if r!=0 and rc==0 else rc
           raise SystemExit(rc)
           PY
-      - name: Upload shard artifacts
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: shard-${{ matrix.id }}
-          path: artifacts/shard-${{ matrix.id }}/
-          if-no-files-found: warn
-          retention-days: 14
-
-  merge:
-    needs: [verify-baseline, search]
-    runs-on: ubuntu-latest
-    timeout-minutes: 30
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
-        with:
-          pattern: shard-*
-          merge-multiple: true
-          path: artifacts
-      - name: Merge and strictly verify
-        run: |
-          python3 search.py merge \
-            --baseline baseline.csv \
-            --puzzles data/puzzles.csv \
-            --glob 'artifacts/**/worker_*.csv' \
-            --out candidate_next.csv \
-            --report merge_report.json
-          python3 code/rudolph/verify.py data/puzzles.csv candidate_next.csv
-      - name: Upload final candidate
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: final-candidate
-          path: |
-            candidate_next.csv
-            merge_report.json
-          if-no-files-found: warn
-          retention-days: 30
+      # Intentionally no artifact upload after this point.
+      # Worker CSVs stay only on the ephemeral runner and are discarded when
+      # the job ends. Logs contain progress/stats only, never program contents.

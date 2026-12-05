@@ -8,8 +8,9 @@ best submission. It uses GitHub Actions' 40 parallel public runners × 4 workers
 - `repair_group`: grouped target repair, including cyclic group index coverage
 
 All candidates are strictly replayed by `code/rudolph/verify.py`; only strict
-improvements are accepted. The final `merge` job re-verifies the entire merged
-1000-row candidate and uploads `candidate_next.csv` plus `merge_report.json`.
+improvements are accepted. Worker CSVs are intentionally **not uploaded** as
+artifacts. They stay on ephemeral runners and are discarded when the job ends.
+Logs contain progress/stats only, never program contents.
 
 ## Fixed inputs
 
@@ -37,10 +38,9 @@ The workflow is manual only:
 
 ## Outputs
 
-- Per-shard artifacts: `artifacts/shard-XX/worker_N.csv` and `.json`
-- Final artifact: `final-candidate` containing:
-  - `candidate_next.csv` — merged 1000-row candidate
-  - `merge_report.json` — strict wins, invalid rows, score, sha256
+No CSV artifacts are uploaded. Shard worker outputs remain only on the temporary
+GitHub runner and are discarded at job completion. Public logs contain only
+progress counters and aggregate stats, not program contents.
 
-Do not submit automatically. Download `candidate_next.csv`, verify locally, and
-only submit if `merge_report.json` reports a strictly lower score than 125182.
+If a future private/self-hosted run needs to collect results, add artifact upload
+steps intentionally in that branch/repository.
