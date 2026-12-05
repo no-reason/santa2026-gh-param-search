@@ -1,0 +1,147 @@
+name: santa-param-search
+
+on:
+  workflow_dispatch:
+    inputs:
+      hours:
+        description: 'Search hours (max 6)'
+        required: false
+        default: '6'
+        type: string
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: santa-param-search-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  verify-baseline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      matrix: ${{ steps.matrix.outputs.matrix }}
+      hours: ${{ steps.config.outputs.hours }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify fixed inputs
+        run: |
+          echo "baseline=$(sha256sum baseline.csv | cut -d' ' -f1)"
+          echo "puzzles=$(sha256sum data/puzzles.csv | cut -d' ' -f1)"
+          test "$(sha256sum baseline.csv | cut -d' ' -f1)" = "069e129cb7685e5937c34d20e13a9ed9be5f52b348b05a173d3cc7b717c2238b"
+          test "$(sha256sum data/puzzles.csv | cut -d' ' -f1)" = "b0c70d849eca078a0e1cf9a4f7b47fd40b7435663f6f84de6725f84724500428"
+          python3 code/rudolph/verify.py data/puzzles.csv baseline.csv
+      - name: Build matrix
+        id: matrix
+        run: |
+          python3 - <<'PY'
+          import json, os
+          m=json.load(open('matrix.json'))
+          assert len(m['cells'])==40, len(m['cells'])
+          assert sorted(c['id'] for c in m['cells'])==list(range(40))
+          with open(os.environ['GITHUB_OUTPUT'],'a') as f:
+              f.write('matrix='+json.dumps({'include':m['cells']})+'\n')
+          PY
+      - name: Config hours
+        id: config
+        run: |
+          h="${{ github.event.inputs.hours || '6' }}"
+          python3 - "$h" <<'PY'
+          import os, sys
+          h=float(sys.argv[1])
+          assert 0 < h <= 6
+          h=min(h, 5.75)
+          with open(os.environ['GITHUB_OUTPUT'],'a') as f:
+              f.write(f'hours={h}\n')
+          PY
+
+  search:
+    needs: verify-baseline
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    strategy:
+      fail-fast: false
+      max-parallel: 40
+      matrix: ${{ fromJson(needs.verify-baseline.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile workers
+        run: |
+          c++ -std=c++17 -O3 -march=native -o code/rudolph/polish code/rudolph/polish.cpp
+          c++ -std=c++17 -O3 -march=native -o code/rudolph/repair_group code/rudolph/repair_group.cpp
+      - name: Run 4 workers for this matrix cell
+        env:
+          CELL: ${{ toJson(matrix) }}
+          HOURS: ${{ needs.verify-baseline.outputs.hours }}
+        run: |
+          python3 - <<'PY'
+          import json, os, subprocess
+          cell=json.loads(os.environ['CELL'])
+          hours=float(os.environ['HOURS'])
+          deadline=int(hours*3600)
+          procs=[]
+          for wi in range(4):
+            out=f"artifacts/shard-{cell['id']:02d}/worker_{wi}.csv"
+            cmd=[
+              "python3","search.py","worker",
+              "--baseline","baseline.csv",
+              "--puzzles","data/puzzles.csv",
+              "--bin",f"code/rudolph/{cell['binary']}",
+              "--argv",cell['argv'],
+              "--perturb",cell['engine'],
+              "--mode",cell['mode'],
+              "--pool-size",str(cell['pool_size']),
+              "--seed",str(cell['seed']+wi*10007),
+              "--worker-index",str(wi),
+              "--worker-count","4",
+              "--out",out,
+              "--deadline-seconds",str(deadline),
+              "--per-puzzle-timeout","45",
+            ]
+            procs.append(subprocess.Popen(cmd))
+          rc=0
+          for p in procs:
+            r=p.wait()
+            rc = r if r!=0 and rc==0 else rc
+          raise SystemExit(rc)
+          PY
+      - name: Upload shard artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: shard-${{ matrix.id }}
+          path: artifacts/shard-${{ matrix.id }}/
+          if-no-files-found: warn
+          retention-days: 14
+
+  merge:
+    needs: [verify-baseline, search]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: shard-*
+          merge-multiple: true
+          path: artifacts
+      - name: Merge and strictly verify
+        run: |
+          python3 search.py merge \
+            --baseline baseline.csv \
+            --puzzles data/puzzles.csv \
+            --glob 'artifacts/**/worker_*.csv' \
+            --out candidate_next.csv \
+            --report merge_report.json
+          python3 code/rudolph/verify.py data/puzzles.csv candidate_next.csv
+      - name: Upload final candidate
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: final-candidate
+          path: |
+            candidate_next.csv
+            merge_report.json
+          if-no-files-found: warn
+          retention-days: 30
