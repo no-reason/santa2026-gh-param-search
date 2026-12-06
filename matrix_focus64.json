@@ -1,0 +1,413 @@
+{
+  "version": "2026-12-06-focus64-matrix-v1",
+  "baseline_sha256": "069e129cb7685e5937c34d20e13a9ed9be5f52b348b05a173d3cc7b717c2238b",
+  "baseline_score": 125182,
+  "focus_ids_sha256": "6f9af87ec4906917c92ff79ca74dd4506c7669479956bcab29a9efddcf5160d5",
+  "shards": 40,
+  "workers_per_shard": 4,
+  "total_vcpu": 160,
+  "max_job_hours": 6,
+  "note": "64 fixed hard/long puzzles; 4 workers split ids 16 each; no plaintext artifact upload",
+  "cells": [
+    {
+      "id": 0,
+      "binary": "polish",
+      "engine": "polish",
+      "mode": "focus",
+      "pool_size": 64,
+      "argv": "20 0.14 80 100 16 48 6 0",
+      "seed": 3000,
+      "variant": 0
+    },
+    {
+      "id": 1,
+      "binary": "polish",
+      "engine": "polish",
+      "mode": "focus",
+      "pool_size": 64,
+      "argv": "28 0.18 100 120 16 48 8 0",
+      "seed": 3001,
+      "variant": 0
+    },
+    {
+      "id": 2,
+      "binary": "polish",
+      "engine": "polish",
+      "mode": "focus",
+      "pool_size": 64,
+      "argv": "36 0.24 120 140 16 56 10 0",
+      "seed": 3002,
+      "variant": 0
+    },
+    {
+      "id": 3,
+      "binary": "polish",
+      "engine": "polish",
+      "mode": "focus",
+      "pool_size": 64,
+      "argv": "48 0.30 140 160 16 64 12 0",
+      "seed": 3003,
+      "variant": 0
+    },
+    {
+      "id": 4,
+      "binary": "polish",
+      "engine": "polish",
+      "mode": "focus",
+      "pool_size": 64,
+      "argv": "64 0.36 160 180 16 72 16 0",
+      "seed": 3004,
+      "variant": 0
+    },
+    {
+      "id": 5,
+      "binary": "polish",
+      "engine": "polish",
+      "mode": "focus",
+      "pool_size": 64,
+      "argv": "24 0.16 100 120 14 48 12 2",
+      "seed": 3005,
+      "variant": 0
+    },
+    {
+      "id": 6,
+      "binary": "polish",
+      "engine": "polish",
+      "mode": "focus",
+      "pool_size": 64,
+      "argv": "36 0.22 120 140 14 56 16 2",
+      "seed": 3006,
+      "variant": 0
+    },
+    {
+      "id": 7,
+      "binary": "polish",
+      "engine": "polish",
+      "mode": "focus",
+      "pool_size": 64,
+      "argv": "48 0.28 160 180 14 64 20 2",
+      "seed": 3007,
+      "variant": 0
+    },
+    {
+      "id": 8,
+      "binary": "polish",
+      "engine": "polish",
+      "mode": "focus",
+      "pool_size": 64,
+      "argv": "64 0.34 180 200 14 72 24 2",
+      "seed": 3008,
+      "variant": 0
+    },
+    {
+      "id": 9,
+      "binary": "polish",
+      "engine": "polish",
+      "mode": "focus",
+      "pool_size": 64,
+      "argv": "80 0.40 200 220 12 80 28 2",
+      "seed": 3009,
+      "variant": 0
+    },
+    {
+      "id": 10,
+      "binary": "repair_group",
+      "engine": "repair",
+      "mode": "focus",
+      "pool_size": 64,
+      "argv": "24 0.16 100 120 16 48 2 0 2",
+      "seed": 4000,
+      "variant": 0
+    },
+    {
+      "id": 11,
+      "binary": "repair_group",
+      "engine": "repair",
+      "mode": "focus",
+      "pool_size": 64,
+      "argv": "32 0.20 120 140 16 48 3 0 2",
+      "seed": 4001,
+      "variant": 0
+    },
+    {
+      "id": 12,
+      "binary": "repair_group",
+      "engine": "repair",
+      "mode": "focus",
+      "pool_size": 64,
+      "argv": "40 0.26 140 160 16 56 4 0 3",
+      "seed": 4002,
+      "variant": 0
+    },
+    {
+      "id": 13,
+      "binary": "repair_group",
+      "engine": "repair",
+      "mode": "focus",
+      "pool_size": 64,
+      "argv": "56 0.32 160 180 16 64 5 0 3",
+      "seed": 4003,
+      "variant": 0
+    },
+    {
+      "id": 14,
+      "binary": "repair_group",
+      "engine": "repair",
+      "mode": "focus",
+      "pool_size": 64,
+      "argv": "72 0.38 180 200 16 72 6 0 4",
+      "seed": 4004,
+      "variant": 0
+    },
+    {
+      "id": 15,
+      "binary": "repair_group",
+      "engine": "repair",
+      "mode": "focus",
+      "pool_size": 64,
+      "argv": "24 0.14 100 120 14 48 4 0 3",
+      "seed": 4005,
+      "variant": 0
+    },
+    {
+      "id": 16,
+      "binary": "repair_group",
+      "engine": "repair",
+      "mode": "focus",
+      "pool_size": 64,
+      "argv": "36 0.20 120 140 14 56 5 0 4",
+      "seed": 4006,
+      "variant": 0
+    },
+    {
+      "id": 17,
+      "binary": "repair_group",
+      "engine": "repair",
+      "mode": "focus",
+      "pool_size": 64,
+      "argv": "48 0.26 160 180 14 64 6 0 4",
+      "seed": 4007,
+      "variant": 0
+    },
+    {
+      "id": 18,
+      "binary": "repair_group",
+      "engine": "repair",
+      "mode": "focus",
+      "pool_size": 64,
+      "argv": "64 0.32 180 200 14 72 8 0 5",
+      "seed": 4008,
+      "variant": 0
+    },
+    {
+      "id": 19,
+      "binary": "repair_group",
+      "engine": "repair",
+      "mode": "focus",
+      "pool_size": 64,
+      "argv": "80 0.38 200 220 12 80 10 0 6",
+      "seed": 4009,
+      "variant": 0
+    },
+    {
+      "id": 20,
+      "binary": "polish",
+      "engine": "polish",
+      "mode": "focus",
+      "pool_size": 64,
+      "argv": "20 0.14 80 100 16 48 6 0",
+      "seed": 103000,
+      "variant": 1
+    },
+    {
+      "id": 21,
+      "binary": "polish",
+      "engine": "polish",
+      "mode": "focus",
+      "pool_size": 64,
+      "argv": "28 0.18 100 120 16 48 8 0",
+      "seed": 103001,
+      "variant": 1
+    },
+    {
+      "id": 22,
+      "binary": "polish",
+      "engine": "polish",
+      "mode": "focus",
+      "pool_size": 64,
+      "argv": "36 0.24 120 140 16 56 10 0",
+      "seed": 103002,
+      "variant": 1
+    },
+    {
+      "id": 23,
+      "binary": "polish",
+      "engine": "polish",
+      "mode": "focus",
+      "pool_size": 64,
+      "argv": "48 0.30 140 160 16 64 12 0",
+      "seed": 103003,
+      "variant": 1
+    },
+    {
+      "id": 24,
+      "binary": "polish",
+      "engine": "polish",
+      "mode": "focus",
+      "pool_size": 64,
+      "argv": "64 0.36 160 180 16 72 16 0",
+      "seed": 103004,
+      "variant": 1
+    },
+    {
+      "id": 25,
+      "binary": "polish",
+      "engine": "polish",
+      "mode": "focus",
+      "pool_size": 64,
+      "argv": "24 0.16 100 120 14 48 12 2",
+      "seed": 103005,
+      "variant": 1
+    },
+    {
+      "id": 26,
+      "binary": "polish",
+      "engine": "polish",
+      "mode": "focus",
+      "pool_size": 64,
+      "argv": "36 0.22 120 140 14 56 16 2",
+      "seed": 103006,
+      "variant": 1
+    },
+    {
+      "id": 27,
+      "binary": "polish",
+      "engine": "polish",
+      "mode": "focus",
+      "pool_size": 64,
+      "argv": "48 0.28 160 180 14 64 20 2",
+      "seed": 103007,
+      "variant": 1
+    },
+    {
+      "id": 28,
+      "binary": "polish",
+      "engine": "polish",
+      "mode": "focus",
+      "pool_size": 64,
+      "argv": "64 0.34 180 200 14 72 24 2",
+      "seed": 103008,
+      "variant": 1
+    },
+    {
+      "id": 29,
+      "binary": "polish",
+      "engine": "polish",
+      "mode": "focus",
+      "pool_size": 64,
+      "argv": "80 0.40 200 220 12 80 28 2",
+      "seed": 103009,
+      "variant": 1
+    },
+    {
+      "id": 30,
+      "binary": "repair_group",
+      "engine": "repair",
+      "mode": "focus",
+      "pool_size": 64,
+      "argv": "24 0.16 100 120 16 48 2 0 2",
+      "seed": 104000,
+      "variant": 1
+    },
+    {
+      "id": 31,
+      "binary": "repair_group",
+      "engine": "repair",
+      "mode": "focus",
+      "pool_size": 64,
+      "argv": "32 0.20 120 140 16 48 3 0 2",
+      "seed": 104001,
+      "variant": 1
+    },
+    {
+      "id": 32,
+      "binary": "repair_group",
+      "engine": "repair",
+      "mode": "focus",
+      "pool_size": 64,
+      "argv": "40 0.26 140 160 16 56 4 0 3",
+      "seed": 104002,
+      "variant": 1
+    },
+    {
+      "id": 33,
+      "binary": "repair_group",
+      "engine": "repair",
+      "mode": "focus",
+      "pool_size": 64,
+      "argv": "56 0.32 160 180 16 64 5 0 3",
+      "seed": 104003,
+      "variant": 1
+    },
+    {
+      "id": 34,
+      "binary": "repair_group",
+      "engine": "repair",
+      "mode": "focus",
+      "pool_size": 64,
+      "argv": "72 0.38 180 200 16 72 6 0 4",
+      "seed": 104004,
+      "variant": 1
+    },
+    {
+      "id": 35,
+      "binary": "repair_group",
+      "engine": "repair",
+      "mode": "focus",
+      "pool_size": 64,
+      "argv": "24 0.14 100 120 14 48 4 0 3",
+      "seed": 104005,
+      "variant": 1
+    },
+    {
+      "id": 36,
+      "binary": "repair_group",
+      "engine": "repair",
+      "mode": "focus",
+      "pool_size": 64,
+      "argv": "36 0.20 120 140 14 56 5 0 4",
+      "seed": 104006,
+      "variant": 1
+    },
+    {
+      "id": 37,
+      "binary": "repair_group",
+      "engine": "repair",
+      "mode": "focus",
+      "pool_size": 64,
+      "argv": "48 0.26 160 180 14 64 6 0 4",
+      "seed": 104007,
+      "variant": 1
+    },
+    {
+      "id": 38,
+      "binary": "repair_group",
+      "engine": "repair",
+      "mode": "focus",
+      "pool_size": 64,
+      "argv": "64 0.32 180 200 14 72 8 0 5",
+      "seed": 104008,
+      "variant": 1
+    },
+    {
+      "id": 39,
+      "binary": "repair_group",
+      "engine": "repair",
+      "mode": "focus",
+      "pool_size": 64,
+      "argv": "80 0.38 200 220 12 80 10 0 6",
+      "seed": 104009,
+      "variant": 1
+    }
+  ]
+}

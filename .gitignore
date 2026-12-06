@@ -2,3 +2,4 @@ __pycache__/
 *.pyc
 artifacts/
 *.log
+.shard_passphrase

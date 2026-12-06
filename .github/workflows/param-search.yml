@@ -31,13 +31,14 @@ jobs:
           echo "puzzles=$(sha256sum data/puzzles.csv | cut -d' ' -f1)"
           test "$(sha256sum baseline.csv | cut -d' ' -f1)" = "069e129cb7685e5937c34d20e13a9ed9be5f52b348b05a173d3cc7b717c2238b"
           test "$(sha256sum data/puzzles.csv | cut -d' ' -f1)" = "b0c70d849eca078a0e1cf9a4f7b47fd40b7435663f6f84de6725f84724500428"
+          test "$(sha256sum focus_ids.txt | cut -d' ' -f1)" = "6f9af87ec4906917c92ff79ca74dd4506c7669479956bcab29a9efddcf5160d5"
           python3 code/rudolph/verify.py data/puzzles.csv baseline.csv
       - name: Build matrix
         id: matrix
         run: |
           python3 - <<'PY'
           import json, os
-          m=json.load(open('matrix.json'))
+          m=json.load(open('matrix_focus64.json'))
           assert len(m['cells'])==40, len(m['cells'])
           assert sorted(c['id'] for c in m['cells'])==list(range(40))
           with open(os.environ['GITHUB_OUTPUT'],'a') as f:
@@ -91,6 +92,7 @@ jobs:
               "--argv",cell['argv'],
               "--perturb",cell['engine'],
               "--mode",cell['mode'],
+              "--focus-ids","focus_ids.txt",
               "--pool-size",str(cell['pool_size']),
               "--seed",str(cell['seed']+wi*10007),
               "--worker-index",str(wi),
@@ -106,6 +108,20 @@ jobs:
             rc = r if r!=0 and rc==0 else rc
           raise SystemExit(rc)
           PY
-      # Intentionally no artifact upload after this point.
-      # Worker CSVs stay only on the ephemeral runner and are discarded when
-      # the job ends. Logs contain progress/stats only, never program contents.
+      - name: Encrypt shard outputs
+        if: always()
+        env:
+          SHARD_PASSPHRASE: ${{ secrets.SHARD_PASSPHRASE }}
+        run: |
+          if [ -z "$SHARD_PASSPHRASE" ]; then echo "missing SHARD_PASSPHRASE"; exit 1; fi
+          tar czf shard-${{ matrix.id }}.tar.gz -C artifacts/shard-${{ matrix.id }} .
+          gpg --batch --yes --symmetric --cipher-algo AES256 --passphrase "$SHARD_PASSPHRASE" -o shard-${{ matrix.id }}.tar.gz.gpg shard-${{ matrix.id }}.tar.gz
+          rm -rf shard-${{ matrix.id }}.tar.gz
+      - name: Upload encrypted shard artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: enc-shard-${{ matrix.id }}
+          path: shard-${{ matrix.id }}.tar.gz.gpg
+          if-no-files-found: error
+          retention-days: 30

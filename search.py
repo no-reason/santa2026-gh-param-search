@@ -65,7 +65,15 @@ def run_binary(bin_path: Path, argv: list[str], line: str, timeout: float) -> tu
 
 
 def select_ids(ids: list[str], puzzles: dict, base: dict[str, list], mode: str,
-               rng: random.Random, pool_size: int) -> list[str]:
+               rng: random.Random, pool_size: int, focus_path: str | None = None) -> list[str]:
+    if mode == "focus":
+        if not focus_path:
+            raise SystemExit("focus mode requires --focus-ids")
+        wanted = [x.strip() for x in Path(focus_path).read_text().splitlines() if x.strip()]
+        missing = [pid for pid in wanted if pid not in base]
+        if missing:
+            raise SystemExit(f"focus ids missing from baseline: {missing[:5]}")
+        return wanted
     if pool_size <= 0 or pool_size >= len(ids):
         pool_size = len(ids)
     if mode == "all":
@@ -126,7 +134,7 @@ def run_worker(a) -> None:
     t_end = time.time() + a.deadline_seconds
     puzzles = load_puzzles(a.puzzles)
     base = read_baseline(Path(a.baseline))
-    ids = select_ids(sorted(base), puzzles, base, a.mode, rng, a.pool_size)
+    ids = select_ids(sorted(base), puzzles, base, a.mode, rng, a.pool_size, a.focus_ids)
     if a.worker_count > 1:
         ids = ids[a.worker_index::a.worker_count]
     current = {pid: base[pid] for pid in ids}
@@ -230,7 +238,8 @@ def main() -> None:
     w.add_argument("--out", required=True)
     w.add_argument("--deadline-seconds", type=float, required=True)
     w.add_argument("--per-puzzle-timeout", type=float, default=30.0)
-    w.add_argument("--mode", choices=["all", "hardest", "random", "longest"], default="all")
+    w.add_argument("--mode", choices=["all", "hardest", "random", "longest", "focus"], default="all")
+    w.add_argument("--focus-ids", default=None)
     w.add_argument("--pool-size", type=int, default=0)
     w.add_argument("--seed", type=int, default=0)
     w.add_argument("--worker-index", type=int, default=0)
