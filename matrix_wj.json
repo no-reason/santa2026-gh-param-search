@@ -1,0 +1,373 @@
+{
+  "version": "2026-12-06-wangjakie-seeded-crossover-v1",
+  "baseline_sha256": "cb0ee80be7d26118dffdbb3983b83a940bd9ca541703a60a9329651fda71f6d2",
+  "baseline_score": 125113,
+  "focus_ids_sha256": "6b8b5350300bb50f09579eea61371f753d18fac2128d0617d58ccf5bbe5f1d7c",
+  "seed_tapes_note": "multi-bank strict-replayed seed tapes (avg 3.86 per id)",
+  "shards": 40,
+  "workers_per_shard": 4,
+  "total_vcpu": 160,
+  "max_job_hours": 6,
+  "cells": [
+    {
+      "engine": "incremental_seeded",
+      "rounds": 500,
+      "max_neighbors": 6,
+      "seed_limit": 4,
+      "id": 0,
+      "seed": 60000,
+      "worker_count": 4
+    },
+    {
+      "engine": "incremental_seeded",
+      "rounds": 500,
+      "max_neighbors": 6,
+      "seed_limit": 8,
+      "id": 1,
+      "seed": 67919,
+      "worker_count": 4
+    },
+    {
+      "engine": "incremental_seeded",
+      "rounds": 500,
+      "max_neighbors": 6,
+      "seed_limit": 12,
+      "id": 2,
+      "seed": 75838,
+      "worker_count": 4
+    },
+    {
+      "engine": "incremental_seeded",
+      "rounds": 500,
+      "max_neighbors": 12,
+      "seed_limit": 4,
+      "id": 3,
+      "seed": 83757,
+      "worker_count": 4
+    },
+    {
+      "engine": "incremental_seeded",
+      "rounds": 500,
+      "max_neighbors": 12,
+      "seed_limit": 8,
+      "id": 4,
+      "seed": 91676,
+      "worker_count": 4
+    },
+    {
+      "engine": "incremental_seeded",
+      "rounds": 500,
+      "max_neighbors": 12,
+      "seed_limit": 12,
+      "id": 5,
+      "seed": 99595,
+      "worker_count": 4
+    },
+    {
+      "engine": "incremental_seeded",
+      "rounds": 2000,
+      "max_neighbors": 6,
+      "seed_limit": 4,
+      "id": 6,
+      "seed": 107514,
+      "worker_count": 4
+    },
+    {
+      "engine": "incremental_seeded",
+      "rounds": 2000,
+      "max_neighbors": 6,
+      "seed_limit": 8,
+      "id": 7,
+      "seed": 115433,
+      "worker_count": 4
+    },
+    {
+      "engine": "incremental_seeded",
+      "rounds": 2000,
+      "max_neighbors": 6,
+      "seed_limit": 12,
+      "id": 8,
+      "seed": 123352,
+      "worker_count": 4
+    },
+    {
+      "engine": "incremental_seeded",
+      "rounds": 2000,
+      "max_neighbors": 12,
+      "seed_limit": 4,
+      "id": 9,
+      "seed": 131271,
+      "worker_count": 4
+    },
+    {
+      "engine": "incremental_seeded",
+      "rounds": 2000,
+      "max_neighbors": 12,
+      "seed_limit": 8,
+      "id": 10,
+      "seed": 139190,
+      "worker_count": 4
+    },
+    {
+      "engine": "incremental_seeded",
+      "rounds": 2000,
+      "max_neighbors": 12,
+      "seed_limit": 12,
+      "id": 11,
+      "seed": 147109,
+      "worker_count": 4
+    },
+    {
+      "engine": "incremental_seeded",
+      "rounds": 8000,
+      "max_neighbors": 6,
+      "seed_limit": 4,
+      "id": 12,
+      "seed": 155028,
+      "worker_count": 4
+    },
+    {
+      "engine": "incremental_seeded",
+      "rounds": 8000,
+      "max_neighbors": 6,
+      "seed_limit": 8,
+      "id": 13,
+      "seed": 162947,
+      "worker_count": 4
+    },
+    {
+      "engine": "incremental_seeded",
+      "rounds": 8000,
+      "max_neighbors": 6,
+      "seed_limit": 12,
+      "id": 14,
+      "seed": 170866,
+      "worker_count": 4
+    },
+    {
+      "engine": "incremental_seeded",
+      "rounds": 8000,
+      "max_neighbors": 12,
+      "seed_limit": 4,
+      "id": 15,
+      "seed": 178785,
+      "worker_count": 4
+    },
+    {
+      "engine": "incremental_seeded",
+      "rounds": 8000,
+      "max_neighbors": 12,
+      "seed_limit": 8,
+      "id": 16,
+      "seed": 186704,
+      "worker_count": 4
+    },
+    {
+      "engine": "incremental_seeded",
+      "rounds": 8000,
+      "max_neighbors": 12,
+      "seed_limit": 12,
+      "id": 17,
+      "seed": 194623,
+      "worker_count": 4
+    },
+    {
+      "engine": "anneal_seeded",
+      "rounds": 500,
+      "max_neighbors": 6,
+      "seed_limit": 4,
+      "id": 18,
+      "seed": 202542,
+      "worker_count": 4
+    },
+    {
+      "engine": "anneal_seeded",
+      "rounds": 500,
+      "max_neighbors": 6,
+      "seed_limit": 8,
+      "id": 19,
+      "seed": 210461,
+      "worker_count": 4
+    },
+    {
+      "engine": "anneal_seeded",
+      "rounds": 500,
+      "max_neighbors": 6,
+      "seed_limit": 12,
+      "id": 20,
+      "seed": 218380,
+      "worker_count": 4
+    },
+    {
+      "engine": "anneal_seeded",
+      "rounds": 500,
+      "max_neighbors": 12,
+      "seed_limit": 4,
+      "id": 21,
+      "seed": 226299,
+      "worker_count": 4
+    },
+    {
+      "engine": "anneal_seeded",
+      "rounds": 500,
+      "max_neighbors": 12,
+      "seed_limit": 8,
+      "id": 22,
+      "seed": 234218,
+      "worker_count": 4
+    },
+    {
+      "engine": "anneal_seeded",
+      "rounds": 500,
+      "max_neighbors": 12,
+      "seed_limit": 12,
+      "id": 23,
+      "seed": 242137,
+      "worker_count": 4
+    },
+    {
+      "engine": "anneal_seeded",
+      "rounds": 2000,
+      "max_neighbors": 6,
+      "seed_limit": 4,
+      "id": 24,
+      "seed": 250056,
+      "worker_count": 4
+    },
+    {
+      "engine": "anneal_seeded",
+      "rounds": 2000,
+      "max_neighbors": 6,
+      "seed_limit": 8,
+      "id": 25,
+      "seed": 257975,
+      "worker_count": 4
+    },
+    {
+      "engine": "anneal_seeded",
+      "rounds": 2000,
+      "max_neighbors": 6,
+      "seed_limit": 12,
+      "id": 26,
+      "seed": 265894,
+      "worker_count": 4
+    },
+    {
+      "engine": "anneal_seeded",
+      "rounds": 2000,
+      "max_neighbors": 12,
+      "seed_limit": 4,
+      "id": 27,
+      "seed": 273813,
+      "worker_count": 4
+    },
+    {
+      "engine": "anneal_seeded",
+      "rounds": 2000,
+      "max_neighbors": 12,
+      "seed_limit": 8,
+      "id": 28,
+      "seed": 281732,
+      "worker_count": 4
+    },
+    {
+      "engine": "anneal_seeded",
+      "rounds": 2000,
+      "max_neighbors": 12,
+      "seed_limit": 12,
+      "id": 29,
+      "seed": 289651,
+      "worker_count": 4
+    },
+    {
+      "engine": "anneal_seeded",
+      "rounds": 8000,
+      "max_neighbors": 6,
+      "seed_limit": 4,
+      "id": 30,
+      "seed": 297570,
+      "worker_count": 4
+    },
+    {
+      "engine": "anneal_seeded",
+      "rounds": 8000,
+      "max_neighbors": 6,
+      "seed_limit": 8,
+      "id": 31,
+      "seed": 305489,
+      "worker_count": 4
+    },
+    {
+      "engine": "anneal_seeded",
+      "rounds": 8000,
+      "max_neighbors": 6,
+      "seed_limit": 12,
+      "id": 32,
+      "seed": 313408,
+      "worker_count": 4
+    },
+    {
+      "engine": "anneal_seeded",
+      "rounds": 8000,
+      "max_neighbors": 12,
+      "seed_limit": 4,
+      "id": 33,
+      "seed": 321327,
+      "worker_count": 4
+    },
+    {
+      "engine": "anneal_seeded",
+      "rounds": 8000,
+      "max_neighbors": 12,
+      "seed_limit": 8,
+      "id": 34,
+      "seed": 329246,
+      "worker_count": 4
+    },
+    {
+      "engine": "anneal_seeded",
+      "rounds": 8000,
+      "max_neighbors": 12,
+      "seed_limit": 12,
+      "id": 35,
+      "seed": 337165,
+      "worker_count": 4
+    },
+    {
+      "engine": "incremental_seeded",
+      "rounds": 500,
+      "max_neighbors": 6,
+      "seed_limit": 4,
+      "id": 36,
+      "seed": 345084,
+      "worker_count": 4
+    },
+    {
+      "engine": "incremental_seeded",
+      "rounds": 500,
+      "max_neighbors": 6,
+      "seed_limit": 8,
+      "id": 37,
+      "seed": 353003,
+      "worker_count": 4
+    },
+    {
+      "engine": "incremental_seeded",
+      "rounds": 500,
+      "max_neighbors": 6,
+      "seed_limit": 12,
+      "id": 38,
+      "seed": 360922,
+      "worker_count": 4
+    },
+    {
+      "engine": "incremental_seeded",
+      "rounds": 500,
+      "max_neighbors": 12,
+      "seed_limit": 4,
+      "id": 39,
+      "seed": 368841,
+      "worker_count": 4
+    }
+  ]
+}
