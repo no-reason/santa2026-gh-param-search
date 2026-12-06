@@ -1,0 +1,65 @@
+name: decrypt-check
+
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: 'Run id with enc-shard-* artifacts'
+        required: true
+        default: '47620899437'
+        type: string
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download encrypted shards
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RUN_ID: ${{ github.event.inputs.run_id }}
+        run: |
+          set -e
+          gh run download "$RUN_ID" -p 'enc-shard-*' -D artifacts
+          find artifacts -type f | wc -l
+      - name: Decrypt and merge
+        env:
+          SHARD_PASSPHRASE: ${{ secrets.SHARD_PASSPHRASE }}
+        run: |
+          set -e
+          mkdir -p decrypted
+          for f in artifacts/enc-shard-*/shard-*.tar.gz.gpg; do
+            [ -f "$f" ] || continue
+            sid=$(basename "$f" .tar.gz.gpg | sed 's/shard-//')
+            mkdir -p "decrypted/$sid"
+            gpg --batch --yes --pinentry-mode loopback --passphrase "$SHARD_PASSPHRASE" \
+              -d "$f" > "decrypted/$sid/shard.tar.gz"
+            tar xzf "decrypted/$sid/shard.tar.gz" -C "decrypted/$sid"
+            rm -f "decrypted/$sid/shard.tar.gz"
+          done
+          echo "worker_csv_count=$(find decrypted -name 'worker_*.csv' | wc -l)"
+          python3 search.py merge \
+            --baseline baseline.csv \
+            --puzzles data/puzzles.csv \
+            --glob 'decrypted/**/worker_*.csv' \
+            --out /tmp/candidate_next.csv \
+            --report /tmp/merge_report.json
+          python3 - <<'PY'
+          import json
+          r=json.load(open('/tmp/merge_report.json'))
+          print('DECRYPT_CHECK_SUMMARY')
+          print('baseline_total=',r['baseline_total'])
+          print('merged_total=',r['merged_total'])
+          print('gain=',r['gain'])
+          print('candidate_files=',r['candidate_files'])
+          print('invalid_rows=',r['invalid_rows'])
+          print('improvements_count=',len(r['improvements']))
+          print('better_than_baseline=',r['better_than_baseline'])
+          for imp in r['improvements'][:20]:
+              print('WIN',imp['id'],imp['before'],'->',imp['after'],'source=',imp['source'])
+          PY
