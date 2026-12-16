@@ -2,7 +2,7 @@ name: Seed crossover regression
 on:
   push:
     branches: [seed-ablation-1216]
-    paths: [wj_panel.py, .github/workflows/wj_panel.yml]
+    paths: [wj_panel.py, enable_neighbors.py, .github/workflows/wj_panel.yml]
 permissions:
   contents: read
 jobs:
@@ -19,8 +19,9 @@ jobs:
         with:
           persist-credentials: false
       - run: |
+          python3 enable_neighbors.py wangjakie_seeded/src .
           for solver in incremental_seeded anneal_seeded; do
-            g++ -std=c++17 -O3 -march=native wangjakie_seeded/src/$solver.cpp -o $solver
+            g++ -std=c++17 -O3 -march=native -Iwangjakie_seeded/src $solver.cpp -o $solver
           done
           python3 wj_panel.py ${{ matrix.cell }}
       - uses: actions/upload-artifact@v4
